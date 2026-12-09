@@ -196,6 +196,21 @@ body{
 
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .m .pill:first-child{margin-inline-end:2px}
+
+/* ---------- calculator ---------- */
+.calc-expr{min-height:15px;font-size:12px;font-weight:700;color:var(--navy-soft);text-align:right;direction:ltr;letter-spacing:.3px}
+.calc-val{font-family:"Noto Kufi Arabic",Cairo,sans-serif;font-size:29px;font-weight:700;text-align:right;direction:ltr;line-height:1.25;margin:0 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calc-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;direction:ltr}
+.calc-pad button{font-family:Cairo,sans-serif;font-size:17px;font-weight:700;padding:11px 0;border-radius:13px;border:1px solid var(--line);background:#FDFBF6;color:var(--navy);cursor:pointer;transition:background .15s}
+.calc-pad button:active{background:var(--sky-soft)}
+.calc-pad .op{background:var(--sky-soft);border-color:#CFEAF7;color:var(--sky-deep);font-size:19px}
+.calc-pad .clr{background:var(--gold-soft);border-color:#E8D9AC;color:#8A6D12;font-size:15px}
+.calc-pad .del{font-size:13px;color:var(--navy-soft)}
+.calc-pad .eq{grid-row:span 2;background:linear-gradient(145deg,var(--sky),var(--sky-deep));color:#fff;border:0;font-size:21px;box-shadow:0 5px 14px rgba(62,156,207,.32)}
+.calc-pad .zero{grid-column:span 2}
+
+.pill.feed{background:#EEF3F8;border-color:#D6E2EC;color:#2C4E6E}
+.pill.feed:before{content:"\25C6";font-size:8px;margin-inline-end:4px;color:var(--gold);vertical-align:1px}
 </style>
 </head>
 <body>
@@ -220,7 +235,6 @@ body{
   var TABS = [
     { id: 'home', label: 'مساحتي' },
     { id: 'goals', label: 'الأهداف' },
-    { id: 'money', label: 'الفلوس' },
     { id: 'spend', label: 'المصاريف' },
     { id: 'work', label: 'الشغل' },
     { id: 'channel', label: 'القناة' },
@@ -264,8 +278,7 @@ body{
     return {
       v: 2,
       demo: false,
-      profile: { name: 'مساح', role: 'مساح عام' },
-      tasks: [], goals: [], income: [], expenses: [],
+      tasks: [], goals: [], expenses: [],
       apps: [], offers: [], videos: [], sleep: [], learn: [], log: [],
       budgets: { 'مواصلات': 0, 'أكل': 0, 'البيت': 0, 'مصاريف الموقع': 0, 'موبايل ونت': 0 }
     };
@@ -275,7 +288,6 @@ body{
     var t = today();
     var d = blank();
     d.demo = true;
-    d.profile = { name: 'مساح', role: 'مساح عام — بيانات تجريبية' };
     d.tasks = [
       { id: uid(), text: 'مراجعة رفع الموقع (Total Station)', done: true, date: t, pin: 1 },
       { id: uid(), text: 'حساب كميات الحفر والتسوية', done: true, date: t },
@@ -288,10 +300,6 @@ body{
       { id: uid(), title: 'ساعات Civil 3D', current: 4, target: 20, unit: 'ساعة', due: shift(60) },
       { id: uid(), title: 'تقديمات شغل', current: 38, target: 100, unit: 'تقديم', due: shift(200) },
       { id: uid(), title: 'أعمال مستقل مسلّمة', current: 2, target: 8, unit: 'شغل', due: shift(90) }
-    ];
-    d.income = [
-      { id: uid(), cat: 'راتب', label: 'راتب الشهر', amount: 18000, date: t.slice(0, 8) + '01' },
-      { id: uid(), cat: 'مستقل', label: 'مشروع تجريبي — رفع نقاط', amount: 3500, date: shift(-6) }
     ];
     d.expenses = [
       { id: uid(), cat: 'البيت', amount: 4000, date: t.slice(0, 8) + '02', note: 'إيجار' },
@@ -353,7 +361,6 @@ body{
       if (!d || typeof d !== 'object') return null;
       var base = blank();
       Object.keys(base).forEach(function (k) { if (d[k] == null) d[k] = base[k]; });
-      if (!d.profile) d.profile = base.profile;
       if (d.v !== 2) { d.v = 2; if (d.demo) return null; }
       return d;
     } catch (e) { return null; }
@@ -392,14 +399,6 @@ body{
         { k: 'target', label: 'المطلوب', type: 'number', half: 1 },
         { k: 'unit', label: 'الوحدة', ph: 'جنيه / ساعة / تقديم', half: 1 },
         { k: 'due', label: 'آخر ميعاد', type: 'date', half: 1 }
-      ]
-    },
-    income: {
-      store: 'income', title: 'دخل جديد', fields: [
-        { k: 'cat', label: 'النوع', type: 'select', opts: ['راتب', 'مستقل', 'دخل تاني'], half: 1 },
-        { k: 'amount', label: 'المبلغ (جنيه)', type: 'number', req: 1, half: 1 },
-        { k: 'label', label: 'البيان', ph: 'مثال: مشروع مستقل', req: 1 },
-        { k: 'date', label: 'التاريخ', type: 'date', half: 1 }
       ]
     },
     expenses: {
@@ -459,7 +458,7 @@ body{
     }
   };
 
-  var NUMS = { goals: ['current', 'target'], income: ['amount'], expenses: ['amount'], offers: ['amount'], sleep: ['hours'], learn: ['hours'] };
+  var NUMS = { goals: ['current', 'target'], expenses: ['amount'], offers: ['amount'], sleep: ['hours'], learn: ['hours'] };
 
   function fieldHTML(f, vals) {
     var v = vals[f.k] != null ? vals[f.k] : '';
@@ -582,7 +581,7 @@ body{
     var greet = hour < 12 ? 'صباح الخير' : hour < 17 ? 'نهارك سعيد' : 'مساء الخير';
     return '<div class="brandbar"><div class="top-in"><div class="brand">' +
       '<div class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6" fill="#fff" stroke="none"/></svg></div>' +
-      '<div class="who"><div class="name">' + esc(D.profile.name) + '</div><div class="sub">' + esc(D.profile.role) + '</div></div>' +
+      '<div class="who"><div class="name">إسلام الصبري</div>' + (D.demo ? '<div class="sub">بيانات تجريبية</div>' : '') + '</div>' +
       '<div class="date"><b>' + greet + '</b>' + fmtFull(today()) + '</div>' +
       '</div></div></div>' +
       '<div class="tabbar"><div class="tabs">' + TABS.map(function (t) {
@@ -599,8 +598,9 @@ body{
     var pct = tasks.length ? done / tasks.length * 100 : 0;
     var m = curM();
     var appsM = D.apps.filter(function (a) { return mkey(a.date) === m; }).length;
-    var net = sum(D.income.filter(function (x) { return mkey(x.date) === m; }), function (x) { return x.amount; }) -
-      sum(D.expenses.filter(function (x) { return mkey(x.date) === m; }), function (x) { return x.amount; });
+    var spentM = sum(D.expenses.filter(function (x) { return mkey(x.date) === m; }), function (x) { return x.amount; });
+    var budgetM = sum(catList(), function (cc) { return D.budgets[cc]; });
+    var leftM = budgetM - spentM;
     var sl = byNew(D.sleep)[0];
     var vids = D.videos.filter(function (v) { return v.date === t; });
     var vDone = vids.filter(function (v) { return v.status === 'منشور'; }).length;
@@ -616,8 +616,8 @@ body{
     h += '<div class="statgrid">' +
       '<div class="stat sky" data-act="tab" data-tab="work"><div class="lbl">تقديمات الشهر</div><div class="big num">' + appsM + '</div><div class="cap">' + mLabel(m) + '</div></div>' +
       '<div class="stat gold" data-act="tab" data-tab="health"><div class="lbl">آخر نوم</div><div class="big num">' + (sl ? sl.hours : '—') + '<em>ساعة</em></div><div class="cap">' + (sl ? fmtDay(sl.date) : 'مفيش تسجيل') + '</div></div>' +
-      '<div class="stat green" data-act="tab" data-tab="money"><div class="lbl">صافي الشهر</div><div class="big num">' + num(net) + '</div><div class="cap">جنيه بعد المصاريف</div></div>' +
-      '<div class="stat" data-act="tab" data-tab="spend"><div class="lbl">مصاريف الشهر</div><div class="big num">' + num(sum(D.expenses.filter(function (x) { return mkey(x.date) === m; }), function (x) { return x.amount; })) + '</div><div class="cap">اضغط على المصاريف</div></div>' +
+      '<div class="stat ' + (leftM < 0 ? 'gold' : 'green') + '" data-act="tab" data-tab="spend"><div class="lbl">فاضل من الميزانية</div><div class="big num">' + num(leftM) + '</div><div class="cap">من ' + num(budgetM) + ' جنيه</div></div>' +
+      '<div class="stat" data-act="tab" data-tab="spend"><div class="lbl">مصاريف الشهر</div><div class="big num">' + num(spentM) + '</div><div class="cap">اضغط على المصاريف</div></div>' +
       '</div>';
 
     h += sectitle('خطة النهارده');
@@ -664,49 +664,82 @@ body{
     return h;
   }
 
-  /* ---------------- money (income) ---------------- */
-  function moneyView() {
-    var m = curM(), pm = prevM();
-    var inc = D.income.filter(function (x) { return mkey(x.date) === m; });
-    var sal = sum(inc.filter(function (x) { return x.cat === 'راتب'; }), function (x) { return x.amount; });
-    var free = sum(inc.filter(function (x) { return x.cat === 'مستقل'; }), function (x) { return x.amount; });
-    var other = sum(inc.filter(function (x) { return x.cat === 'دخل تاني'; }), function (x) { return x.amount; });
-    var spend = sum(D.expenses.filter(function (x) { return mkey(x.date) === m; }), function (x) { return x.amount; });
-    var total = sal + free + other;
-    var net = total - spend;
-    var pnet = sum(D.income.filter(function (x) { return mkey(x.date) === pm; }), function (x) { return x.amount; }) -
-      sum(D.expenses.filter(function (x) { return mkey(x.date) === pm; }), function (x) { return x.amount; });
 
-    var h = '<div class="card" style="background:linear-gradient(160deg,#fff,#FDFBF6)">' +
-      '<div class="tiny muted b">صافي ' + mLabel(m) + '</div>' +
-      '<div class="num" style="font-size:30px;font-weight:700;line-height:1.25;color:' + (net >= 0 ? 'var(--navy)' : 'var(--rose)') + '"><span class="ltr">' + num(net) + '</span>'+ '<em style="font-style:normal;font-size:13px;font-weight:600;color:var(--navy-soft);margin-inline-start:4px">جنيه</em></div>' +
-      '<div class="small muted" style="margin-top:4px">الشهر اللي فات: <span class="num b">' + num(Math.abs(pnet)) + '</span> جنيه' + (pnet < net ? ' (أقل)' : '') + '</div>' +
-      '<div class="bar' + (net >= 0 ? '' : ' gold') + '" style="margin-top:10px"><i style="width:' + (total ? clamp(net / total * 100, 0, 100).toFixed(0) : 0) + '%"></i></div>' +
+  /* ---------------- calculator ---------------- */
+  var CAL = { cur: '0', acc: null, op: null, fresh: true, expr: '' };
+  var OPS = { '+': '+', '-': '\u2212', '*': '\u00D7', '/': '\u00F7' };
+
+  function fmtDisp(s) {
+    if (s === '' || s == null) return '0';
+    if (s === '\u062e\u0637\u0623') return s;
+    var neg = s.charAt(0) === '-';
+    var t = neg ? s.slice(1) : s;
+    var parts = t.split('.');
+    var i = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + i + (parts.length > 1 ? '.' + parts[1] : '');
+  }
+  function calcNum() { var v = parseFloat(CAL.cur); return isNaN(v) ? 0 : v; }
+  function calcApply(a, b, op) {
+    var x = Number(a) || 0, y = Number(b) || 0, r;
+    if (op === '+') r = x + y;
+    else if (op === '-') r = x - y;
+    else if (op === '*') r = x * y;
+    else { if (y === 0) return '\u062e\u0637\u0623'; r = x / y; }
+    return Math.round(r * 1e8) / 1e8;
+  }
+  function calcPress(k) {
+    if (CAL.cur === '\u062e\u0637\u0623' && k !== 'C') CAL = { cur: '0', acc: null, op: null, fresh: true, expr: '' };
+    if (/^[0-9]$/.test(k)) {
+      if (CAL.fresh || CAL.cur === '0') { CAL.cur = k; CAL.fresh = false; }
+      else CAL.cur += k;
+    } else if (k === '.') {
+      if (CAL.fresh) { CAL.cur = '0.'; CAL.fresh = false; }
+      else if (CAL.cur.indexOf('.') < 0) CAL.cur += '.';
+    } else if (k === 'C') {
+      CAL = { cur: '0', acc: null, op: null, fresh: true, expr: '' };
+    } else if (k === 'back') {
+      CAL.cur = CAL.cur.length > 1 ? CAL.cur.slice(0, -1) : '0';
+    } else if (OPS[k]) {
+      if (CAL.op !== null && !CAL.fresh) {
+        var r0 = calcApply(CAL.acc, calcNum(), CAL.op);
+        CAL.acc = r0 === '\u062e\u0637\u0623' ? 0 : r0;
+        CAL.cur = String(CAL.acc);
+      } else if (CAL.acc === null) { CAL.acc = calcNum(); }
+      CAL.op = k; CAL.fresh = true;
+      CAL.expr = fmtDisp(String(CAL.acc)) + ' ' + OPS[k];
+    } else if (k === '=') {
+      if (CAL.op !== null) {
+        var r = calcApply(CAL.acc, calcNum(), CAL.op);
+        CAL.expr = fmtDisp(String(CAL.acc)) + ' ' + OPS[CAL.op] + ' ' + fmtDisp(CAL.cur) + ' =';
+        CAL.cur = r === '\u062e\u0637\u0623' ? '\u062e\u0637\u0623' : String(r);
+        CAL.acc = r === '\u062e\u0637\u0623' ? null : r;
+        CAL.op = null; CAL.fresh = true;
+      }
+    }
+    calcPaint();
+  }
+  function calcPaint() {
+    var e = document.getElementById('calcExpr'), v = document.getElementById('calcVal');
+    if (e) e.textContent = CAL.expr || '';
+    if (v) v.textContent = fmtDisp(CAL.cur);
+  }
+  function calcHTML() {
+    var keys = [
+      ['C', 'C', 'clr'], ['\u062d\u0630\u0641', 'back', 'del'], ['\u00F7', '/', 'op'], ['\u00D7', '*', 'op'],
+      ['7', '7', ''], ['8', '8', ''], ['9', '9', ''], ['\u2212', '-', 'op'],
+      ['4', '4', ''], ['5', '5', ''], ['6', '6', ''], ['+', '+', 'op'],
+      ['1', '1', ''], ['2', '2', ''], ['3', '3', ''], ['=', '=', 'eq'],
+      ['0', '0', 'zero'], ['.', '.', '']
+    ];
+    return '<div class="card"><div class="row" style="margin-bottom:4px"><div class="grow tiny muted b">\u0627\u0644\u062d\u0627\u0633\u0628\u0629</div>' +
+      '<div class="tiny muted">\u0627\u062c\u0645\u0639 \u0627\u0644\u0644\u064a \u0635\u0631\u0641\u062a\u0647</div></div>' +
+      '<div class="calc-expr" id="calcExpr">' + (CAL.expr || '&nbsp;') + '</div>' +
+      '<div class="calc-val" id="calcVal">' + fmtDisp(CAL.cur) + '</div>' +
+      '<div class="calc-pad">' + keys.map(function (k) {
+        return '<button class="' + k[2] + '" data-act="calc" data-k="' + k[1] + '">' + k[0] + '</button>';
+      }).join('') + '</div>' +
+      '<button class="btn btn-ghost btn-sm btn-block" style="margin-top:9px" data-act="calcuse">\u062d\u0637 \u0627\u0644\u0646\u0627\u062a\u062c \u0641\u064a \u0627\u0644\u0645\u0628\u0644\u063a</button>' +
       '</div>';
-
-    h += '<div class="statgrid">' +
-      '<div class="stat"><div class="lbl">الراتب</div><div class="big num">' + num(sal) + '</div></div>' +
-      '<div class="stat sky"><div class="lbl">مستقل (Mostaql)</div><div class="big num">' + num(free) + '</div></div>' +
-      '<div class="stat gold"><div class="lbl">مصاريف الشهر</div><div class="big num">' + num(spend) + '</div></div>' +
-      '<div class="stat green"><div class="lbl">إجمالي الدخل</div><div class="big num">' + num(total) + '</div></div>' +
-      '</div>';
-
-    h += sectitle('الدخل');
-    if (form && form.sec === 'income') h += formHTML('income');
-    if (!inc.length) h += '<div class="empty">مفيش دخل مسجّل الشهر ده</div>';
-    else h += '<div class="card">' + byNew(inc).map(function (x) {
-      return '<div class="item"><div class="grow"><div class="t">' + esc(x.label) + '</div>' +
-        '<div class="m">' + statusPill(x.cat) + '<span>' + fmtDay(x.date) + '</span></div></div>' +
-        '<div style="text-align:left"><div class="num b" style="color:var(--green)"><span class="ltr">+' + num(x.amount) + '</span></div>' +
-        '<div class="tiny muted">جنيه</div></div>' + actsBtns('income', x.id) + '</div>';
-    }).join('') + '</div>';
-    h += '<div style="margin-top:10px">' + addBtn('income', 'دخل جديد') + '</div>';
-
-    h += '<div class="card" style="margin-top:14px;background:var(--sky-soft);border-color:#CFEAF7">' +
-      '<div class="b" style="font-size:13px">المصاريف ليها قسم لوحده</div>' +
-      '<div class="small muted" style="margin-top:2px">كل مصروف بنوعه وميزانيته ومقارنة بالشهر اللي فات في تاب «المصاريف».</div>' +
-      '<button class="btn btn-ghost btn-sm" style="margin-top:10px" data-act="tab" data-tab="spend">افتح المصاريف</button></div>';
-    return h;
   }
 
   /* ---------------- expenses (first-class) ---------------- */
@@ -765,6 +798,8 @@ body{
       '<button class="btn btn-primary" data-act="qsave">سجّل</button></div>' +
       '<div class="tiny muted" style="margin-top:7px">النوع: <b>' + esc(QA.cat) + '</b> · التاريخ النهارده — تعدّل أي مصروف من القايمة تحت</div>' +
       '</div>';
+
+    h += calcHTML();
 
     /* per category with budget */
     h += sectitle('بالميزانية');
@@ -937,16 +972,55 @@ body{
     return h;
   }
 
+  /* ---------------- remote log feed (./log.json) ---------------- */
+  var FEED = [];
+  var feedState = 'idle';
+
+  function feedDate(s) { return /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) ? String(s) : ''; }
+
+  function loadFeed() {
+    if (feedState !== 'idle') return;
+    feedState = 'loading';
+    if (typeof fetch !== 'function') { feedState = 'done'; return; }
+    fetch('log.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var arr = Array.isArray(j) ? j : (j && Array.isArray(j.entries) ? j.entries : []);
+        FEED = arr.filter(function (x) {
+          return x && typeof x === 'object' && typeof x.title === 'string' && x.title.trim();
+        }).map(function (x, i) {
+          return { id: 'feed-' + i, date: feedDate(x.date), text: x.title.trim(), tag: String(x.category || 'عام'), feed: 1 };
+        });
+        feedState = 'done';
+        if (tab === 'log') render();
+      })
+      .catch(function () { FEED = []; feedState = 'done'; });
+  }
+
   /* ---------------- log ---------------- */
   function logView() {
+    var local = D.log.map(function (x) { return { id: x.id, date: x.date, text: x.text, tag: x.tag || 'عام', feed: 0 }; });
+    var all = local.concat(FEED);
+    all.sort(function (a, b) {
+      var c = String(b.date || '').localeCompare(String(a.date || ''));
+      return c !== 0 ? c : (a.feed - b.feed);
+    });
+
     var h = sectitle('السجل');
     if (form && form.sec === 'log') h += formHTML('log');
     h += '<div style="margin-bottom:10px">' + addBtn('log', 'سجّل حاجة حصلت') + '</div>';
-    if (!D.log.length) return h + '<div class="empty">السجل فاضي</div>';
-    h += '<div class="card">' + byNew(D.log).slice(0, 50).map(function (x) {
-      return '<div class="item"><div class="grow"><div class="t" style="font-weight:600">' + esc(x.text) + '</div>' +
-        '<div class="m">' + statusPill(x.tag || 'عام') + '<span>' + fmtDay(x.date) + '</span></div></div>' +
-        actsBtns('log', x.id) + '</div>';
+
+    if (FEED.length) {
+      h += '<div class="tiny muted" style="margin:-2px 2px 10px;line-height:1.7">' +
+        'التسجيلات اللي عليها علامة <span class="pill feed">من إنستنكت</span> بتتسجل لوحدها من الشغل اللي عملناه، ومش هتقدر تعدّلها من هنا.</div>';
+    }
+    if (!all.length) return h + '<div class="empty">السجل فاضي</div>';
+
+    h += '<div class="card">' + all.slice(0, 60).map(function (x) {
+      return '<div class="item"><div class="grow"><div class="t" style="font-weight:' + (x.feed ? '600' : '600') + '">' + esc(x.text) + '</div>' +
+        '<div class="m">' + (x.feed ? '<span class="pill feed">من إنستنكت</span>' : '') + statusPill(x.tag) +
+        '<span>' + (x.date ? fmtDay(x.date) : '') + '</span></div></div>' +
+        (x.feed ? '' : actsBtns('log', x.id)) + '</div>';
     }).join('') + '</div>';
     return h;
   }
@@ -954,7 +1028,6 @@ body{
   /* ---------------- render ---------------- */
   function view() {
     if (tab === 'goals') return goalsView();
-    if (tab === 'money') return moneyView();
     if (tab === 'spend') return spendView();
     if (tab === 'work') return workView();
     if (tab === 'channel') return channelView();
@@ -1012,6 +1085,16 @@ body{
       return;
     }
     if (act === 'smonth') { spendMonth = el.dataset.m; render(); return; }
+    if (act === 'calc') { calcPress(el.dataset.k); return; }
+    if (act === 'calcuse') {
+      var cv = CAL.cur === '\u062e\u0637\u0623' ? 0 : Number(CAL.cur);
+      if (!cv || cv <= 0) { toast('الحاسبة على صفر'); return; }
+      QA.amount = String(Math.round(cv * 100) / 100);
+      var qi = document.getElementById('qamount');
+      if (qi) { qi.value = QA.amount; qi.scrollIntoView({ block: 'center', behavior: 'smooth' }); qi.focus(); }
+      toast('الناتج اتحط في المبلغ');
+      return;
+    }
     if (act === 'qcat') {
       var inp = document.getElementById('qamount');
       if (inp) QA.amount = inp.value;
@@ -1067,6 +1150,7 @@ body{
   if (hash && TABS.some(function (t) { return t.id === hash; })) tab = hash;
   if (!localStorage.getItem(KEY)) save();
   render();
+  loadFeed();
 })();
 
 </script>
