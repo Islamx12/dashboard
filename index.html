@@ -211,6 +211,8 @@ body{
 
 .pill.feed{background:#EEF3F8;border-color:#D6E2EC;color:#2C4E6E}
 .pill.feed:before{content:"\25C6";font-size:8px;margin-inline-end:4px;color:var(--gold);vertical-align:1px}
+
+.pill.st{background:var(--gold-soft);border-color:#E8D9AC;color:#8A6D12}
 </style>
 </head>
 <body>
@@ -637,6 +639,38 @@ body{
     return h;
   }
 
+  /* ---------------- topics feed (./topics.json) ---------------- */
+  var TOPICS = [
+    { title: "الوظايف", status: "شغال عليه", note: "بنقدم لوظايف مساحة في مصر والخليج. آخرها Project Surveyor في تبوك، ومستنيين ردود.", category: "شغل" },
+    { title: "قناة غرائب في ثواني", status: "شغال عليه", note: "٤ فيديوهات قصيرة كل يوم، وفيديو طويل مرتين في الأسبوع، وسلسلة الصحابة تحت التجهيز.", category: "القناة" },
+    { title: "مستقل (فريلانس)", status: "شغال عليه", note: "الملف الشخصي جاهز، وبنقدم على مشاريع تصميم ومساحة.", category: "شغل" },
+    { title: "Civil 3D", status: "بتعلم", note: "ماشيين في الأساسيات خطوة بخطوة.", category: "تطوير" },
+    { title: "تطبيق جديد", status: "بفكر", note: "SurveyHub اتوقف، وبنفكر في فكرة تانية تكسب.", category: "تطوير" },
+    { title: "الصحة والنوم", status: "متابعة", note: "بنتبع النوم، ومحتاجين نتابع الصداع والزور.", category: "الصحة" },
+    { title: "مصاريف البيت", status: "شغال عليه", note: "الداشبورد بيسجل المصاريف، وأول ما يوصل المرتب نحسب الميزانية.", category: "مصاريف" }
+  ];
+  var topicsState = 'idle';
+
+  function loadTopics() {
+    if (topicsState !== 'idle') return;
+    topicsState = 'loading';
+    if (typeof fetch !== 'function') { topicsState = 'done'; return; }
+    fetch('topics.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var arr = Array.isArray(j) ? j : (j && Array.isArray(j.entries) ? j.entries : []);
+        var clean = arr.filter(function (x) {
+          return x && typeof x === 'object' && typeof x.title === 'string' && x.title.trim();
+        }).map(function (x) {
+          return { title: x.title.trim(), status: String(x.status || ''), note: String(x.note || ''), category: String(x.category || '\u0639\u0627\u0645') };
+        });
+        if (clean.length) TOPICS = clean;
+        topicsState = 'done';
+        if (tab === 'goals') render();
+      })
+      .catch(function () { topicsState = 'done'; });
+  }
+
   /* ---------------- goals ---------------- */
   function goalsView() {
     var g = D.goals;
@@ -661,6 +695,19 @@ body{
         '<div class="tiny muted num" style="margin-top:4px;text-align:left">' + Math.round(p) + '%</div></div>';
     }).join('');
     h += '<div style="margin-top:10px">' + addBtn('goals', 'هدف جديد') + '</div>';
+
+    h += sectitle('المواضيع اللي بنشتغل عليها');
+    h += '<div class="tiny muted" style="margin:-2px 2px 10px;line-height:1.7">المواضيع دي بنحدّثها إحنا من برّه، وعلامة <span class="pill feed">من إنستنكت</span> معناها إنها مش من إيدك ومش بتتعدل من هنا.</div>';
+    if (!TOPICS.length) h += '<div class="empty">مفيش مواضيع</div>';
+    else h += '<div class="card">' + TOPICS.map(function (t) {
+      return '<div class="item"><div class="grow">' +
+        '<div class="t">' + esc(t.title) + '</div>' +
+        '<div class="m"><span class="pill feed">من إنستنكت</span>' +
+        (t.status ? '<span class="pill st">' + esc(t.status) + '</span>' : '') +
+        statusPill(t.category) + '</div>' +
+        (t.note ? '<div class="small muted" style="margin-top:5px;line-height:1.55">' + esc(t.note) + '</div>' : '') +
+        '</div></div>';
+    }).join('') + '</div>';
     return h;
   }
 
@@ -1151,6 +1198,7 @@ body{
   if (!localStorage.getItem(KEY)) save();
   render();
   loadFeed();
+  loadTopics();
 })();
 
 </script>
