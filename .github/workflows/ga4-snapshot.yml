@@ -1,0 +1,46 @@
+name: تحديث أرقام الموقع (GA4)
+
+on:
+  schedule:
+    # 01:15 UTC = 03:15 بتوقيت القاهرة
+    - cron: "15 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ga4-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install GA4 client
+        run: pip install --quiet google-analytics-data google-auth
+
+      - name: Fetch GA4 numbers
+        env:
+          GA4_SA_KEY: ${{ secrets.GA4_SA_KEY }}
+        run: python scripts/ga4_snapshot.py site.json
+
+      - name: Commit site.json
+        run: |
+          git config user.name "ga4-snapshot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add site.json
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "chore: تحديث أرقام الموقع $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
