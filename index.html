@@ -241,6 +241,7 @@ body{
     { id: 'spend', label: 'المصاريف' },
     { id: 'work', label: 'الشغل' },
     { id: 'channel', label: 'القناة' },
+    { id: 'site', label: 'الموقع' },
     { id: 'health', label: 'الصحة' },
     { id: 'skills', label: 'التطوير' },
     { id: 'log', label: 'السجل' }
@@ -1073,6 +1074,136 @@ body{
     return h;
   }
 
+  /* ---------------- site analytics (./site.json) ---------------- */
+  var SITE = null;
+  var siteState = 'idle';
+
+  function loadSite() {
+    if (siteState !== 'idle') return;
+    siteState = 'loading';
+    if (typeof fetch !== 'function') { siteState = 'error'; return; }
+    fetch('site.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        SITE = (j && typeof j === 'object' && !Array.isArray(j)) ? j : null;
+        siteState = SITE ? 'done' : 'error';
+        if (tab === 'site') render();
+      })
+      .catch(function () { SITE = null; siteState = 'error'; if (tab === 'site') render(); });
+  }
+
+  var CNAMES = {
+    'Egypt': 'مصر', 'Saudi Arabia': 'السعودية', 'United Arab Emirates': 'الإمارات',
+    'United States': 'أمريكا', 'Kuwait': 'الكويت', 'Qatar': 'قطر', 'Oman': 'عمان',
+    'Bahrain': 'البحرين', 'Jordan': 'الأردن', 'Germany': 'ألمانيا', 'United Kingdom': 'بريطانيا',
+    'Turkey': 'تركيا', 'Canada': 'كندا', 'France': 'فرنسا', 'India': 'الهند', 'Iraq': 'العراق',
+    'Algeria': 'الجزائر', 'Morocco': 'المغرب', 'Tunisia': 'تونس', 'Libya': 'ليبيا',
+    'Sudan': 'السودان', 'Yemen': 'اليمن', 'Syria': 'سوريا', 'Lebanon': 'لبنان',
+    'Netherlands': 'هولندا', 'Spain': 'إسبانيا', 'Italy': 'إيطاليا', 'Russia': 'روسيا',
+    'Pakistan': 'باكستان', 'Indonesia': 'إندونيسيا', 'Malaysia': 'ماليزيا', 'Nigeria': 'نيجيريا'
+  };
+
+  function siteStamp(v) {
+    var d = v ? new Date(v) : null;
+    if (!d || isNaN(d.getTime())) return '';
+    return fmtFull(iso(d)) + ' الساعة ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function siteBar(pct, gold) {
+    return '<div style="height:6px;border-radius:4px;background:var(--sky-soft);margin-top:6px;overflow:hidden">' +
+      '<i style="display:block;height:100%;width:' + Math.max(2, Math.min(100, Math.round(pct))) + '%;border-radius:4px;background:' +
+      (gold ? 'linear-gradient(90deg,var(--gold-light),var(--gold))' : 'linear-gradient(90deg,var(--sky),var(--sky-deep))') + '"></i></div>';
+  }
+
+  function siteRows(rows, labelKey, valueKey, gold, nameFn) {
+    var max = 1;
+    rows.forEach(function (r) { var v = Number(r[valueKey]) || 0; if (v > max) max = v; });
+    return rows.map(function (r, i) {
+      var v = Number(r[valueKey]) || 0;
+      var label = nameFn ? nameFn(r) : String(r[labelKey] || '—');
+      return '<div style="padding:8px 0' + (i === rows.length - 1 ? '' : ';border-bottom:1px dashed var(--line)') + '">' +
+        '<div class="row"><div class="grow" style="font-size:13px;font-weight:700;line-height:1.4;word-break:break-word">' + esc(label) + '</div>' +
+        '<div class="num" style="font-size:13px;font-weight:700;color:' + (gold ? '#A9881F' : 'var(--sky-deep)') + '">' + num(v) + '</div></div>' +
+        siteBar(v / max * 100, gold) + '</div>';
+    }).join('');
+  }
+
+  function siteView() {
+    var h = sectitle('الموقع — لعبتنا');
+    h += '<div class="card" style="background:linear-gradient(160deg,#fff,#F7FCFE)"><div class="row">' +
+      '<div class="grow"><div class="tiny muted b">أرقام موقع الألعاب من جوجل أناليتكس</div>' +
+      '<div style="font-size:13.5px;font-weight:700;margin-top:3px">islamx12.github.io/games</div></div>' +
+      '<a class="btn btn-sm btn-ghost" href="https://islamx12.github.io/games/" target="_blank" rel="noopener">افتح الموقع</a>' +
+      '</div></div>';
+
+    if (siteState === 'idle' || siteState === 'loading') return h + '<div class="empty">بجيب الأرقام…</div>';
+    if (!SITE) return h + '<div class="empty">مش قادر أجيب أرقام الموقع دلوقتي. جرّب تعمل تحديث للصفحة بعد شوية.</div>';
+
+    var r7 = SITE.range7 || {}, r30 = SITE.range30 || {};
+    var daily = Array.isArray(SITE.daily) ? SITE.daily : [];
+    var games = Array.isArray(SITE.games) ? SITE.games : [];
+    var pages = Array.isArray(SITE.pages) ? SITE.pages : [];
+    var countries = Array.isArray(SITE.countries) ? SITE.countries : [];
+    var u30 = Number(r30.users) || 0, v30 = Number(r30.views) || 0;
+
+    h += '<div class="statgrid">' +
+      '<div class="stat sky"><div class="lbl">زوار آخر ٧ أيام</div><div class="big num">' + num(r7.users || 0) + '</div><div class="cap">' + num(r7.views || 0) + ' صفحة اتفتحت</div></div>' +
+      '<div class="stat green"><div class="lbl">زوار آخر ٣٠ يوم</div><div class="big num">' + num(u30) + '</div><div class="cap">' + num(v30) + ' صفحة اتفتحت</div></div>' +
+      '</div>';
+
+    if (!u30 && !v30) {
+      h += '<div class="card" style="margin-top:10px;border-color:#E8D9AC;background:linear-gradient(160deg,#fff,#FBF6E8)">' +
+        '<div style="font-size:13.5px;font-weight:700;color:#8A6D12">لسه مفيش زوار متسجلين</div>' +
+        '<div class="tiny muted" style="line-height:1.9;margin-top:4px">جوجل أناليتكس اشتغل على الموقع يوم ٢١ ديسمبر ٢٠٢٦، والأرقام بتبدأ تظهر عادة بعد يوم أو اتنين. القسم ده بيتحدّث لوحده كل يوم الساعة ٣ الفجر، فأول ما حد يدخل الموقع هتلاقي الأرقام هنا.</div>' +
+        '</div>';
+    }
+
+    if (daily.length) {
+      var last = daily.slice(-14);
+      var maxv = 1;
+      last.forEach(function (d) { var v = Number(d.views) || 0; if (v > maxv) maxv = v; });
+      var sum14 = 0;
+      last.forEach(function (d) { sum14 += Number(d.views) || 0; });
+      h += '<div class="card" style="margin-top:10px"><div class="row"><div class="grow tiny muted b">آخر ١٤ يوم — الصفحات اللي اتفتحت</div>' +
+        '<div class="tiny b" style="color:var(--sky-deep)">' + num(sum14) + '</div></div>' +
+        '<div class="bars">' + last.map(function (d) {
+          var v = Number(d.views) || 0;
+          var pct = Math.max(4, Math.round(v / maxv * 100));
+          var dd = parseISO(d.d);
+          return '<div class="col" title="' + esc(d.d) + ' — ' + v + '"><i class="' + (v ? 'fill' : '') + '" style="height:' + pct + '%"></i><span>' + dd.getDate() + '</span></div>';
+        }).join('') + '</div></div>';
+    }
+
+    if (games.length) {
+      h += '<div class="card" style="margin-top:10px"><div class="tiny muted b" style="margin-bottom:2px">أكتر الألعاب اللي بتتفتح</div>' +
+        siteRows(games.slice(0, 8), 'path', 'views', false, function (r) {
+          var t = String(r.title || '').trim();
+          return t || String(r.path || '').replace('/games/', '').replace(/\/$/, '');
+        }) + '</div>';
+    }
+
+    if (pages.length) {
+      h += '<div class="card" style="margin-top:10px"><div class="tiny muted b" style="margin-bottom:2px">أكتر الصفحات زيارة</div>' +
+        siteRows(pages.slice(0, 8), 'path', 'views', false, function (r) {
+          var p = String(r.path || '');
+          if (p === '/' || p === '') return 'الصفحة الرئيسية';
+          return p;
+        }) + '</div>';
+    }
+
+    if (countries.length) {
+      h += '<div class="card" style="margin-top:10px"><div class="tiny muted b" style="margin-bottom:2px">الزوار جايين من فين</div>' +
+        siteRows(countries.slice(0, 6), 'c', 'users', true, function (r) {
+          var c = String(r.c || '');
+          return CNAMES[c] || c || 'مش معروف';
+        }) + '</div>';
+    }
+
+    h += '<div class="foot">آخر تحديث: <b>' + (siteStamp(SITE.generated_at) || 'لسه') + '</b>' +
+      '<div class="tools"><a class="btn btn-sm btn-ghost" href="https://analytics.google.com/" target="_blank" rel="noopener">افتح جوجل أناليتكس</a></div></div>';
+    return h;
+  }
+
   /* ---------------- render ---------------- */
   function view() {
     if (tab === 'goals') return goalsView();
@@ -1081,6 +1212,7 @@ body{
     if (tab === 'channel') return channelView();
     if (tab === 'health') return healthView();
     if (tab === 'skills') return skillsView();
+    if (tab === 'site') return siteView();
     if (tab === 'log') return logView();
     return homeView();
   }
@@ -1200,6 +1332,7 @@ body{
   render();
   loadFeed();
   loadTopics();
+  loadSite();
 })();
 
 </script>
