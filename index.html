@@ -1145,7 +1145,6 @@ body{
     var daily = Array.isArray(SITE.daily) ? SITE.daily : [];
     var games = Array.isArray(SITE.games) ? SITE.games : [];
     var pages = Array.isArray(SITE.pages) ? SITE.pages : [];
-    var countries = Array.isArray(SITE.countries) ? SITE.countries : [];
     var u30 = Number(r30.users) || 0, v30 = Number(r30.views) || 0;
 
     var dash = '—';
@@ -1201,24 +1200,6 @@ body{
           var p = String(r.path || '');
           if (p === '/' || p === '') return 'الصفحة الرئيسية';
           return p;
-        }) + '</div>';
-    }
-
-    if (countries.length) {
-      h += '<div class="card" style="margin-top:10px"><div class="tiny muted b" style="margin-bottom:2px">الزوار جايين من فين</div>' +
-        siteRows(countries.slice(0, 6), 'c', 'users', true, function (r) {
-          var c = String(r.c || '');
-          return CNAMES[c] || c || 'مش معروف';
-        }) + '</div>';
-    }
-
-    var channels = Array.isArray(SITE.channels) ? SITE.channels : [];
-    if (channels.length) {
-      var CNAMES2 = { 'Direct': 'دخول مباشر', 'Organic Search': 'بحث جوجل', 'Organic Social': 'سوشيال ميديا', 'Referral': 'روابط من مواقع تانية', 'Organic Video': 'فيديو', 'Email': 'إيميل', 'Unassigned': 'مش محدد', 'Paid Search': 'إعلانات بحث' };
-      h += '<div class="card" style="margin-top:10px"><div class="tiny muted b" style="margin-bottom:2px">الزيارات جاية من فين</div>' +
-        siteRows(channels.slice(0, 6), 'c', 'users', false, function (r) {
-          var c = String(r.c || '');
-          return CNAMES2[c] || c || 'مش معروف';
         }) + '</div>';
     }
 
