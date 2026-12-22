@@ -14,6 +14,15 @@ from datetime import datetime, timezone
 
 PROPERTY = "properties/571264668"  # «لعبتنا — ألعاب عربية» (Islam's GA4 property)
 GAME_PATH = re.compile(r"^/games/[^/]+/$")
+# Site pages that live under /games/ but are not games themselves.
+GAME_EXCLUDE = {
+    "/games/leaderboard/",
+    "/games/all/",
+    "/games/articles/",
+    "/games/about/",
+    "/games/privacy/",
+    "/games/contact/",
+}
 
 
 def make_client():
@@ -148,7 +157,7 @@ def main():
     payload["games"] = [
         {"path": p["path"], "title": p["title"], "views": p["views"], "users": p["users"]}
         for p in payload["pages"]
-        if GAME_PATH.match(p["path"])
+        if GAME_PATH.match(p["path"]) and p["path"] not in GAME_EXCLUDE
     ]
 
     with open(out_path, "w", encoding="utf-8") as fh:
