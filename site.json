@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T13:17:41Z",
+ "generated_at": "2026-12-22T13:22:32Z",
  "property_id": "571264668",
  "status": "ok",
  "range7": {
@@ -32,90 +32,78 @@
   {
    "path": "/",
    "title": "لعبنا — ألعاب عربية مجانية تلعبها من المتصفح",
-   "views": 30,
-   "users": 25
+   "views": 46,
+   "users": 37
   },
   {
-   "path": "/games/",
-   "title": "لعبنا — ألعاب عربية مجانية تلعبها من المتصفح",
-   "views": 16,
-   "users": 12
-  },
-  {
-   "path": "/games/all/",
+   "path": "/all/",
    "title": "كل الألعاب — لعبنا",
    "views": 6,
    "users": 2
   },
   {
-   "path": "/games/leaderboard/",
+   "path": "/leaderboard/",
    "title": "لوحة الترتيب — لعبنا",
    "views": 3,
    "users": 3
   },
   {
-   "path": "/games/rps/",
+   "path": "/rps/",
    "title": "حجر ورقة مقص أونلاين ضد الكمبيوتر | لعبنا",
    "views": 3,
    "users": 3
   },
   {
-   "path": "/games/memory/",
+   "path": "/memory/",
    "title": "لعبة الذاكرة — وصّل البطاقات المتشابهة | لعبنا",
    "views": 2,
    "users": 1
   },
   {
-   "path": "/games/about/",
+   "path": "/snake/",
+   "title": "لعبة الثعبان — كل وطوّل من غير ما تخبط | لعبنا",
+   "views": 2,
+   "users": 2
+  },
+  {
+   "path": "/about/",
    "title": "عن الموقع — لعبنا",
    "views": 1,
    "users": 1
   },
   {
-   "path": "/games/articles/",
+   "path": "/articles/",
    "title": "مقالات — لعبنا",
    "views": 1,
    "users": 1
   },
   {
-   "path": "/games/articles/best-10-games/",
+   "path": "/articles/best-10-games/",
    "title": "إيه ألعب الأول؟ دليل الألعاب العشرة في لعبنا",
    "views": 1,
    "users": 1
   },
   {
-   "path": "/games/breakout/",
+   "path": "/breakout/",
    "title": "لعبة الطوب — كسّر كل الطوب بالكرة | لعبنا",
    "views": 1,
    "users": 1
   },
   {
-   "path": "/games/puzzle/",
+   "path": "/puzzle/",
    "title": "لغز الترتيب — رتّب الأرقام من ١ لـ ٨ | لعبنا",
    "views": 1,
    "users": 1
   },
   {
-   "path": "/games/reaction/",
+   "path": "/reaction/",
    "title": "اختبار سرعة الرد — قيس سرعة صوابعك بالملي ثانية | لعبنا",
    "views": 1,
    "users": 1
   },
   {
-   "path": "/games/simon/",
+   "path": "/simon/",
    "title": "تسلسل الألوان — لعبة ذاكرة وتركيز | لعبنا",
-   "views": 1,
-   "users": 1
-  },
-  {
-   "path": "/games/snake/",
-   "title": "لعبة الثعبان — كل وطوّل من غير ما تخبط | لعبنا",
-   "views": 1,
-   "users": 1
-  },
-  {
-   "path": "/snake/",
-   "title": "لعبة الثعبان أونلاين — كل وطوّل من غير ما تخبط | لعبنا",
    "views": 1,
    "users": 1
   },
@@ -128,44 +116,50 @@
  ],
  "games": [
   {
-   "path": "/games/rps/",
+   "path": "/rps/",
    "title": "حجر ورقة مقص أونلاين ضد الكمبيوتر | لعبنا",
    "views": 3,
    "users": 3
   },
   {
-   "path": "/games/memory/",
+   "path": "/memory/",
    "title": "لعبة الذاكرة — وصّل البطاقات المتشابهة | لعبنا",
    "views": 2,
    "users": 1
   },
   {
-   "path": "/games/breakout/",
+   "path": "/snake/",
+   "title": "لعبة الثعبان — كل وطوّل من غير ما تخبط | لعبنا",
+   "views": 2,
+   "users": 2
+  },
+  {
+   "path": "/breakout/",
    "title": "لعبة الطوب — كسّر كل الطوب بالكرة | لعبنا",
    "views": 1,
    "users": 1
   },
   {
-   "path": "/games/puzzle/",
+   "path": "/puzzle/",
    "title": "لغز الترتيب — رتّب الأرقام من ١ لـ ٨ | لعبنا",
    "views": 1,
    "users": 1
   },
   {
-   "path": "/games/reaction/",
+   "path": "/reaction/",
    "title": "اختبار سرعة الرد — قيس سرعة صوابعك بالملي ثانية | لعبنا",
    "views": 1,
    "users": 1
   },
   {
-   "path": "/games/simon/",
+   "path": "/simon/",
    "title": "تسلسل الألوان — لعبة ذاكرة وتركيز | لعبنا",
    "views": 1,
    "users": 1
   },
   {
-   "path": "/games/snake/",
-   "title": "لعبة الثعبان — كل وطوّل من غير ما تخبط | لعبنا",
+   "path": "/word/",
+   "title": "كلمة اليوم — خمّن كلمة عربية من ٥ حروف | لعبنا",
    "views": 1,
    "users": 1
   }
