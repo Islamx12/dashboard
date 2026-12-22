@@ -111,6 +111,22 @@ def main():
                 ["activeUsers"],
             )
         ],
+        # Only channel buckets - never referrer URLs or per-session detail.
+        "channels": [
+            {"c": r["sessionDefaultChannelGroup"], "users": r["activeUsers"]}
+            for r in rows(
+                run(
+                    client,
+                    ["sessionDefaultChannelGroup"],
+                    ["activeUsers"],
+                    30,
+                    limit=8,
+                    order_metric="activeUsers",
+                ),
+                ["sessionDefaultChannelGroup"],
+                ["activeUsers"],
+            )
+        ],
     }
 
     page_rows = rows(
