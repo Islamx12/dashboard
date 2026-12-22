@@ -1,24 +1,173 @@
 {
- "generated_at": null,
+ "generated_at": "2026-12-22T07:21:19Z",
  "property_id": "571264668",
- "status": "pending",
+ "status": "ok",
  "range7": {
   "days": 7,
-  "users": 0,
-  "views": 0,
-  "sessions": 0,
-  "new_users": 0
+  "users": 12,
+  "views": 24,
+  "sessions": 12,
+  "new_users": 12
  },
  "range30": {
   "days": 30,
-  "users": 0,
-  "views": 0,
-  "sessions": 0,
-  "new_users": 0
+  "users": 12,
+  "views": 24,
+  "sessions": 12,
+  "new_users": 12
  },
- "daily": [],
- "countries": [],
- "pages": [],
- "games": [],
- "channels": []
+ "daily": [
+  {
+   "d": "2026-12-21",
+   "views": 20,
+   "users": 8
+  },
+  {
+   "d": "2026-12-22",
+   "views": 4,
+   "users": 4
+  }
+ ],
+ "countries": [
+  {
+   "c": "United States",
+   "users": 4
+  },
+  {
+   "c": "Germany",
+   "users": 3
+  },
+  {
+   "c": "Egypt",
+   "users": 2
+  },
+  {
+   "c": "Iran",
+   "users": 1
+  },
+  {
+   "c": "Netherlands",
+   "users": 1
+  },
+  {
+   "c": "United Kingdom",
+   "users": 1
+  }
+ ],
+ "channels": [
+  {
+   "c": "Direct",
+   "users": 10
+  },
+  {
+   "c": "Organic Search",
+   "users": 2
+  }
+ ],
+ "pages": [
+  {
+   "path": "/games/",
+   "title": "لعبنا — ألعاب عربية مجانية تلعبها من المتصفح",
+   "views": 13,
+   "users": 11
+  },
+  {
+   "path": "/games/leaderboard/",
+   "title": "لوحة الترتيب — لعبنا",
+   "views": 2,
+   "users": 2
+  },
+  {
+   "path": "/games/memory/",
+   "title": "لعبة الذاكرة — وصّل البطاقات المتشابهة | لعبنا",
+   "views": 2,
+   "users": 1
+  },
+  {
+   "path": "/games/rps/",
+   "title": "حجر ورقة مقص أونلاين ضد الكمبيوتر | لعبنا",
+   "views": 2,
+   "users": 2
+  },
+  {
+   "path": "/games/all/",
+   "title": "كل الألعاب — لعبنا",
+   "views": 1,
+   "users": 1
+  },
+  {
+   "path": "/games/breakout/",
+   "title": "لعبة الطوب — كسّر كل الطوب بالكرة | لعبنا",
+   "views": 1,
+   "users": 1
+  },
+  {
+   "path": "/games/puzzle/",
+   "title": "لغز الترتيب — رتّب الأرقام من ١ لـ ٨ | لعبنا",
+   "views": 1,
+   "users": 1
+  },
+  {
+   "path": "/games/reaction/",
+   "title": "اختبار سرعة الرد — قيس سرعة صوابعك بالملي ثانية | لعبنا",
+   "views": 1,
+   "users": 1
+  },
+  {
+   "path": "/games/snake/",
+   "title": "لعبة الثعبان — كل وطوّل من غير ما تخبط | لعبنا",
+   "views": 1,
+   "users": 1
+  }
+ ],
+ "games": [
+  {
+   "path": "/games/leaderboard/",
+   "title": "لوحة الترتيب — لعبنا",
+   "views": 2,
+   "users": 2
+  },
+  {
+   "path": "/games/memory/",
+   "title": "لعبة الذاكرة — وصّل البطاقات المتشابهة | لعبنا",
+   "views": 2,
+   "users": 1
+  },
+  {
+   "path": "/games/rps/",
+   "title": "حجر ورقة مقص أونلاين ضد الكمبيوتر | لعبنا",
+   "views": 2,
+   "users": 2
+  },
+  {
+   "path": "/games/all/",
+   "title": "كل الألعاب — لعبنا",
+   "views": 1,
+   "users": 1
+  },
+  {
+   "path": "/games/breakout/",
+   "title": "لعبة الطوب — كسّر كل الطوب بالكرة | لعبنا",
+   "views": 1,
+   "users": 1
+  },
+  {
+   "path": "/games/puzzle/",
+   "title": "لغز الترتيب — رتّب الأرقام من ١ لـ ٨ | لعبنا",
+   "views": 1,
+   "users": 1
+  },
+  {
+   "path": "/games/reaction/",
+   "title": "اختبار سرعة الرد — قيس سرعة صوابعك بالملي ثانية | لعبنا",
+   "views": 1,
+   "users": 1
+  },
+  {
+   "path": "/games/snake/",
+   "title": "لعبة الثعبان — كل وطوّل من غير ما تخبط | لعبنا",
+   "views": 1,
+   "users": 1
+  }
+ ]
 }
