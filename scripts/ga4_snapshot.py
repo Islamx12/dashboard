@@ -13,16 +13,22 @@ import traceback
 from datetime import datetime, timezone
 
 PROPERTY = "properties/571264668"  # «لعبتنا — ألعاب عربية» (Islam's GA4 property)
-GAME_PATH = re.compile(r"^/games/[^/]+/$")
-# Site pages that live under /games/ but are not games themselves.
-GAME_EXCLUDE = {
-    "/games/leaderboard/",
-    "/games/all/",
-    "/games/articles/",
-    "/games/about/",
-    "/games/privacy/",
-    "/games/contact/",
-}
+# The site is served from two hosts: islamx12.github.io/games/ and laabna.pages.dev/.
+# The same page therefore shows up under "/games/x/" and "/x/", so paths are
+# normalised before they are summed.
+GAME_PATH = re.compile(r"^/[^/]+/$")
+GAME_EXCLUDE = {"/leaderboard/", "/all/", "/articles/", "/about/", "/privacy/", "/contact/"}
+
+
+def normalize_path(path):
+    p = str(path or "/").strip()
+    if not p.startswith("/"):
+        p = "/" + p
+    if p == "/games":
+        return "/"
+    if p.startswith("/games/"):
+        return p[len("/games"):]
+    return p
 
 
 def make_client():
@@ -126,13 +132,24 @@ def main():
         ["pagePath", "pageTitle"],
         ["screenPageViews", "activeUsers"],
     )
-    payload["pages"] = [
-        {"path": r["pagePath"], "title": r["pageTitle"], "views": r["screenPageViews"], "users": r["activeUsers"]}
-        for r in page_rows
-    ]
+    merged = {}
+    for r in page_rows:
+        path = normalize_path(r["pagePath"])
+        row = merged.get(path)
+        if row is None:
+            merged[path] = {
+                "path": path,
+                "title": r["pageTitle"],
+                "views": r["screenPageViews"],
+                "users": r["activeUsers"],
+            }
+        else:
+            row["views"] += r["screenPageViews"]
+            row["users"] += r["activeUsers"]
+
+    payload["pages"] = sorted(merged.values(), key=lambda x: (-x["views"], x["path"]))
     payload["games"] = [
-        {"path": p["path"], "title": p["title"], "views": p["views"], "users": p["users"]}
-        for p in payload["pages"]
+        p for p in payload["pages"]
         if GAME_PATH.match(p["path"]) and p["path"] not in GAME_EXCLUDE
     ]
 
