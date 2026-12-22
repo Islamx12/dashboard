@@ -2,10 +2,23 @@
  "generated_at": null,
  "property_id": "571264668",
  "status": "pending",
- "range7": {"days": 7, "users": 0, "views": 0, "sessions": 0, "new_users": 0},
- "range30": {"days": 30, "users": 0, "views": 0, "sessions": 0, "new_users": 0},
+ "range7": {
+  "days": 7,
+  "users": 0,
+  "views": 0,
+  "sessions": 0,
+  "new_users": 0
+ },
+ "range30": {
+  "days": 30,
+  "users": 0,
+  "views": 0,
+  "sessions": 0,
+  "new_users": 0
+ },
  "daily": [],
  "countries": [],
  "pages": [],
- "games": []
+ "games": [],
+ "channels": []
 }

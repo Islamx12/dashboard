@@ -1137,8 +1137,9 @@ body{
       '</div></div>';
 
     if (siteState === 'idle' || siteState === 'loading') return h + '<div class="empty">بجيب الأرقام…</div>';
-    if (!SITE) return h + '<div class="empty">مش قادر أجيب أرقام الموقع دلوقتي. جرّب تعمل تحديث للصفحة بعد شوية.</div>';
+    if (!SITE) return h + '<div class="empty">مش قادر أجيب ملف أرقام الموقع دلوقتي. جرّب تعمل تحديث للصفحة بعد شوية.</div>';
 
+    var ready = String(SITE.status || '') === 'ok';
     var r7 = SITE.range7 || {}, r30 = SITE.range30 || {};
     var daily = Array.isArray(SITE.daily) ? SITE.daily : [];
     var games = Array.isArray(SITE.games) ? SITE.games : [];
@@ -1146,10 +1147,21 @@ body{
     var countries = Array.isArray(SITE.countries) ? SITE.countries : [];
     var u30 = Number(r30.users) || 0, v30 = Number(r30.views) || 0;
 
+    var dash = '—';
     h += '<div class="statgrid">' +
-      '<div class="stat sky"><div class="lbl">زوار آخر ٧ أيام</div><div class="big num">' + num(r7.users || 0) + '</div><div class="cap">' + num(r7.views || 0) + ' صفحة اتفتحت</div></div>' +
-      '<div class="stat green"><div class="lbl">زوار آخر ٣٠ يوم</div><div class="big num">' + num(u30) + '</div><div class="cap">' + num(v30) + ' صفحة اتفتحت</div></div>' +
+      '<div class="stat sky"><div class="lbl">زوار آخر ٧ أيام</div><div class="big num">' + (ready ? num(r7.users || 0) : dash) + '</div><div class="cap">' + (ready ? num(r7.views || 0) + ' صفحة اتفتحت' : 'لسه مفيش قراءة') + '</div></div>' +
+      '<div class="stat green"><div class="lbl">زوار آخر ٣٠ يوم</div><div class="big num">' + (ready ? num(u30) : dash) + '</div><div class="cap">' + (ready ? num(v30) + ' صفحة اتفتحت' : 'لسه مفيش قراءة') + '</div></div>' +
       '</div>';
+
+    if (!ready) {
+      h += '<div class="card" style="margin-top:10px;border-color:#D6E2EC;background:linear-gradient(160deg,#fff,#F4F8FB)">' +
+        '<div style="font-size:13.5px;font-weight:700;color:#2C4E6E">لسه الأرقام ما وصلتش</div>' +
+        '<div class="tiny muted" style="line-height:1.9;margin-top:4px">القسم ده بيقرا ملف الأرقام اللي بيتحدّث لوحده كل يوم الفجر. آخر محاولة ما جابتش أرقام من جوجل أناليتكس، فمفيش حاجة معروضة دلوقتي — ده مش صفر، ده مفيش قراءة لسه.</div>' +
+        '</div>';
+      h += '<div class="foot">آخر محاولة: <b>' + (siteStamp(SITE.generated_at) || 'لسه') + '</b>' +
+        '<div class="tools"><a class="btn btn-sm btn-ghost" href="https://analytics.google.com/" target="_blank" rel="noopener">افتح جوجل أناليتكس</a></div></div>';
+      return h;
+    }
 
     if (!u30 && !v30) {
       h += '<div class="card" style="margin-top:10px;border-color:#E8D9AC;background:linear-gradient(160deg,#fff,#FBF6E8)">' +
@@ -1196,6 +1208,16 @@ body{
         siteRows(countries.slice(0, 6), 'c', 'users', true, function (r) {
           var c = String(r.c || '');
           return CNAMES[c] || c || 'مش معروف';
+        }) + '</div>';
+    }
+
+    var channels = Array.isArray(SITE.channels) ? SITE.channels : [];
+    if (channels.length) {
+      var CNAMES2 = { 'Direct': 'دخول مباشر', 'Organic Search': 'بحث جوجل', 'Organic Social': 'سوشيال ميديا', 'Referral': 'روابط من مواقع تانية', 'Organic Video': 'فيديو', 'Email': 'إيميل', 'Unassigned': 'مش محدد', 'Paid Search': 'إعلانات بحث' };
+      h += '<div class="card" style="margin-top:10px"><div class="tiny muted b" style="margin-bottom:2px">الزيارات جاية من فين</div>' +
+        siteRows(channels.slice(0, 6), 'c', 'users', false, function (r) {
+          var c = String(r.c || '');
+          return CNAMES2[c] || c || 'مش معروف';
         }) + '</div>';
     }
 
