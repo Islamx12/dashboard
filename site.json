@@ -1,20 +1,20 @@
 {
- "generated_at": "2026-12-22T07:31:58Z",
+ "generated_at": "2026-12-22T09:55:16Z",
  "property_id": "571264668",
  "status": "ok",
  "range7": {
   "days": 7,
-  "users": 12,
-  "views": 24,
-  "sessions": 12,
-  "new_users": 12
+  "users": 13,
+  "views": 26,
+  "sessions": 13,
+  "new_users": 13
  },
  "range30": {
   "days": 30,
-  "users": 12,
-  "views": 24,
-  "sessions": 12,
-  "new_users": 12
+  "users": 13,
+  "views": 26,
+  "sessions": 13,
+  "new_users": 13
  },
  "daily": [
   {
@@ -24,52 +24,16 @@
   },
   {
    "d": "2026-12-22",
-   "views": 4,
-   "users": 4
-  }
- ],
- "countries": [
-  {
-   "c": "United States",
-   "users": 4
-  },
-  {
-   "c": "Germany",
-   "users": 3
-  },
-  {
-   "c": "Egypt",
-   "users": 2
-  },
-  {
-   "c": "Iran",
-   "users": 1
-  },
-  {
-   "c": "Netherlands",
-   "users": 1
-  },
-  {
-   "c": "United Kingdom",
-   "users": 1
-  }
- ],
- "channels": [
-  {
-   "c": "Direct",
-   "users": 10
-  },
-  {
-   "c": "Organic Search",
-   "users": 2
+   "views": 6,
+   "users": 5
   }
  ],
  "pages": [
   {
    "path": "/games/",
    "title": "لعبنا — ألعاب عربية مجانية تلعبها من المتصفح",
-   "views": 13,
-   "users": 11
+   "views": 14,
+   "users": 12
   },
   {
    "path": "/games/leaderboard/",
@@ -114,6 +78,12 @@
    "users": 1
   },
   {
+   "path": "/games/simon/",
+   "title": "تسلسل الألوان — لعبة ذاكرة وتركيز | لعبنا",
+   "views": 1,
+   "users": 1
+  },
+  {
    "path": "/games/snake/",
    "title": "لعبة الثعبان — كل وطوّل من غير ما تخبط | لعبنا",
    "views": 1,
@@ -148,6 +118,12 @@
   {
    "path": "/games/reaction/",
    "title": "اختبار سرعة الرد — قيس سرعة صوابعك بالملي ثانية | لعبنا",
+   "views": 1,
+   "users": 1
+  },
+  {
+   "path": "/games/simon/",
+   "title": "تسلسل الألوان — لعبة ذاكرة وتركيز | لعبنا",
    "views": 1,
    "users": 1
   },
