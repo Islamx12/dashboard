@@ -1,19 +1,19 @@
 {
- "generated_at": "2026-12-23T07:13:24Z",
+ "generated_at": "2026-12-24T07:26:08Z",
  "property_id": "571264668",
  "status": "ok",
  "range7": {
   "days": 7,
   "users": 43,
-  "views": 130,
-  "sessions": 50,
+  "views": 133,
+  "sessions": 51,
   "new_users": 43
  },
  "range30": {
   "days": 30,
   "users": 43,
-  "views": 130,
-  "sessions": 50,
+  "views": 133,
+  "sessions": 51,
   "new_users": 43
  },
  "daily": [
@@ -29,15 +29,15 @@
   },
   {
    "d": "2026-12-23",
-   "views": 1,
-   "users": 1
+   "views": 4,
+   "users": 2
   }
  ],
  "pages": [
   {
    "path": "/",
    "title": "لعبنا — ألعاب عربية مجانية تلعبها من المتصفح",
-   "views": 66,
+   "views": 68,
    "users": 41
   },
   {
@@ -59,16 +59,16 @@
    "users": 2
   },
   {
+   "path": "/ludo/",
+   "title": "لودو أونلاين — العب لودو مع الكمبيوتر أو مع أصحابك | لعبنا",
+   "views": 6,
+   "users": 3
+  },
+  {
    "path": "/ludo/online/",
    "title": "لودو أونلاين مع أصحابك — غرفة بلينك | لعبنا",
    "views": 6,
    "users": 1
-  },
-  {
-   "path": "/ludo/",
-   "title": "لودو أونلاين — العب لودو مع الكمبيوتر أو مع أصحابك | لعبنا",
-   "views": 5,
-   "users": 2
   },
   {
    "path": "/leaderboard/",
@@ -159,8 +159,8 @@
   {
    "path": "/ludo/",
    "title": "لودو أونلاين — العب لودو مع الكمبيوتر أو مع أصحابك | لعبنا",
-   "views": 5,
-   "users": 2
+   "views": 6,
+   "users": 3
   },
   {
    "path": "/rps/",
