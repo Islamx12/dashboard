@@ -1,20 +1,20 @@
 {
- "generated_at": "2026-12-25T07:39:38Z",
+ "generated_at": "2026-12-26T07:16:20Z",
  "property_id": "571264668",
  "status": "ok",
  "range7": {
   "days": 7,
-  "users": 44,
-  "views": 151,
-  "sessions": 54,
-  "new_users": 44
+  "users": 47,
+  "views": 154,
+  "sessions": 57,
+  "new_users": 47
  },
  "range30": {
   "days": 30,
-  "users": 44,
-  "views": 151,
-  "sessions": 54,
-  "new_users": 44
+  "users": 47,
+  "views": 154,
+  "sessions": 57,
+  "new_users": 47
  },
  "daily": [
   {
@@ -39,16 +39,16 @@
   },
   {
    "d": "2026-12-25",
-   "views": 17,
-   "users": 2
+   "views": 20,
+   "users": 5
   }
  ],
  "pages": [
   {
    "path": "/",
    "title": "لعبنا — ألعاب عربية مجانية تلعبها من المتصفح",
-   "views": 71,
-   "users": 42
+   "views": 74,
+   "users": 45
   },
   {
    "path": "/flag/",
